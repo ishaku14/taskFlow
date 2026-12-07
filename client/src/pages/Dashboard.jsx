@@ -6,14 +6,18 @@ import Sidebar from "../components/layout/Sidebar";
 import Summary from "../components/ui/Summary";
 import NewTaskModal from '../components/ui/NewTaskModal';
 import Tasks from "../Tasks";
-import { FILTERS } from "../utils/taskStatus"; 
+import { FILTERS, VIEWS } from "../utils/taskStatus"; 
 
 function Dashboard() {
   const [tasks, setTasks] = useState([]);
-  const [activeFilter, setActiveFilter] = useState("ALL");
-
+  const [activeFilter, setActiveFilter] = useState("ALL"); 
   const currentFilter = FILTERS.find((f) => f.key === activeFilter);
-  const visibleTasks = tasks.filter(currentFilter.test);
+  const [activeView, setActiveView] = useState("UPCOMING");
+  const currentView = VIEWS.find((v) => v.key === activeView);
+  const visibleTasks = tasks
+  .filter(currentView.test)
+  .filter(currentFilter.test);
+  // const visibleTasks = tasks.filter(currentFilter.test);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [newTaskOpen, setNewTaskOpen] = useState(false);
   const user = useAuthStore(state => state.user);
@@ -46,6 +50,7 @@ function Dashboard() {
       try {
         const res = await api.get("/task");
         setTasks(res.data);
+        console.log(res.data[0]);
       } catch (err) {
         console.error("Failed to fetch tasks:", err);
       }
@@ -63,6 +68,8 @@ function Dashboard() {
 
       <Sidebar 
         tasks={tasks}
+        activeView={activeView}
+        onViewChange={setActiveView}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -84,7 +91,14 @@ function Dashboard() {
         {/* Summary section */}
         <Summary tasks={tasks} />
 
-        <Tasks tasks={visibleTasks} onStatusChange={handleStatusChange} activeFilter={activeFilter} setActiveFilter={setActiveFilter} handleFilterChange={handleFilterChange} />
+        <Tasks 
+          tasks={visibleTasks} 
+          viewLabel={currentView.label}
+          onStatusChange={handleStatusChange} 
+          activeFilter={activeFilter} 
+          setActiveFilter={setActiveFilter} 
+          handleFilterChange={handleFilterChange} 
+        />
       </main>
     </div>
   );

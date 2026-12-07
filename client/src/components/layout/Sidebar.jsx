@@ -1,21 +1,17 @@
-import { ListChecks, Sun, CalendarDays, Star, Plus } from "lucide-react";
+import { ListChecks, Sun, CalendarDays, AlertTriangle, Star  } from "lucide-react";
 import { logout } from "../../api/logout";
+import { VIEWS } from "../../utils/taskStatus"; 
 
-const taskLinks = [
-  { label: "All Tasks", icon: ListChecks, count: 24, active: true },
-  { label: "Today", icon: Sun, count: 6 },
-  { label: "Upcoming", icon: CalendarDays, count: 12 },
-  { label: "Important", icon: Star, count: 3 },
-];
-
-// const projects = [
-//   { label: "Product Launch", color: "bg-indigo-500" },
-//   { label: "Design System", color: "bg-emerald-500" },
-//   { label: "Engineering Sprint", color: "bg-amber-500" },
-//   { label: "Client Ops", color: "bg-rose-500" },
-// ];
+const VIEW_ICONS = {
+  ALL: ListChecks,
+  OVERDUE: AlertTriangle,
+  TODAY: Sun,
+  UPCOMING: CalendarDays,
+  IMPORTANT: Star,
+};
  
-export default function Sidebar({ isOpen, onClose }) {
+ 
+export default function Sidebar({ isOpen, onClose, onViewChange, activeView, tasks }) {
 
   return (
     <>
@@ -34,30 +30,38 @@ export default function Sidebar({ isOpen, onClose }) {
             TASKS
           </p>
           <nav className="space-y-1">
-            {taskLinks.map(({ label, icon: Icon, count, active }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={onClose}
-                className={`w-full flex cursor-pointer items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-indigo-600 text-white"
-                    : "text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <Icon className="w-4 h-4" />
-                  {label}
-                </span>
-                <span
-                  className={`text-xs font-semibold px-1.5 rounded ${
-                    active ? "bg-white/20" : "bg-slate-100 text-slate-500"
+            {VIEWS.map(({ key, label, test }) => {
+              const Icon = VIEW_ICONS[key];
+              const active = key === activeView;
+              const count = tasks.filter(test).length;
+
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    onViewChange(key);
+                    onClose();
+                  }}
+                  aria-current={active ? "page" : undefined}
+                  className={`w-full flex cursor-pointer items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    active ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-50"
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            ))}
+                  <span className="flex items-center gap-2">
+                    <Icon className="w-4 h-4" />
+                    {label}
+                  </span>
+                  <span
+                    className={`text-xs font-semibold px-1.5 rounded ${
+                      active ? "bg-white/20" : "bg-slate-100 text-slate-500"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </nav>
 
           {/* Projects section */}

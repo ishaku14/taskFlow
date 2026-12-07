@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { STATUS_CONFIG, STATUS_ORDER } from "../../utils/taskStatus";
 
-export default function StatusBage({ status, onChange }) {
+export default function StatusBadge({ status, onChange }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
