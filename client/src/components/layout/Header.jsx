@@ -1,4 +1,4 @@
-import { Search, Bell, Plus, ChevronDown, CheckCircle2, MenuIcon } from 'lucide-react';
+import { Search, Bell, Plus, CheckCircle2, MenuIcon } from 'lucide-react';
 
 export default function Header({ onMenuClick, onNewTaskClick }) {
   return (
@@ -34,13 +34,13 @@ export default function Header({ onMenuClick, onNewTaskClick }) {
           <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
         </button>
 
-        <button type="button" className="flex items-center gap-2">
+        {/* <button type="button" className="flex items-center gap-2">
           <img src="https://i.pravatar.cc/150?img=3" alt="Ishaku Lawan" className="w-8 h-8 rounded-full object-cover" />
           <div className="text-left hidden sm:block">
             <p className="text-sm font-medium text-slate-800 leading-none">Alex Rivera</p>
           </div>
           <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
-        </button>
+        </button> */}
       </section>
     </header>
   );
