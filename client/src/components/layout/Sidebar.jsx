@@ -1,5 +1,5 @@
 import { ListChecks, Sun, CalendarDays, AlertTriangle, Star  } from "lucide-react";
-import { logout } from "../../api/logout";
+import { logout } from "../../api/auth";
 import { VIEWS } from "../../utils/taskStatus"; 
 
 const VIEW_ICONS = {
@@ -45,7 +45,7 @@ export default function Sidebar({ isOpen, onClose, onViewChange, activeView, tas
                   }}
                   aria-current={active ? "page" : undefined}
                   className={`w-full flex cursor-pointer items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    active ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-50"
+                    active ? "bg-green-600 text-white" : "text-slate-600 hover:bg-slate-50"
                   }`}
                 >
                   <span className="flex items-center gap-2">

@@ -36,7 +36,7 @@ export default function Summary({ tasks }) {
       />
 
       <SummaryCard
-        title={"WEEKLY VELOCITY"}
+        title={"COMPLETED"}
         value={weeklyVelocity}
         description={"Completed"}
         accentColor={"blue"}
