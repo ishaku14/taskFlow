@@ -17,10 +17,11 @@ exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await authService.login(email, password);
+    const isProd = process.env.NODE_ENV === "production";
     res.cookie("jwt", user.refreshToken, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 1000,
-      secure: process.env.NODE_ENV === "production",
+      secure: isProd ? "none" : "lax",
       sameSite: "lax"
     });
     res.status(200).json({
