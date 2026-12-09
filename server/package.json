@@ -10,7 +10,7 @@
     "build": "prisma generate",
     "test": "jest",
     "test:watch": "jest --watch",
-    "postinstall": "prisma skills sync || exit 0"
+    "postinstall": "prisma generate"
   },
   "keywords": [],
   "author": "",
@@ -26,9 +26,10 @@
     "jsonwebtoken": "^9.0.3",
     "node-cron": "^4.6.0",
     "pg": "^8.23.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.5",
+    "prisma": "^7.10.1"
   },
   "devDependencies": {
-    "prisma": "^7.10.0"
+    "prisma": "^7.10.1"
   }
 }
