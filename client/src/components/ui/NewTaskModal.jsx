@@ -101,7 +101,7 @@ export default function NewTaskModal({ onClose, setTasks }) {
                     defaultChecked={priority === 'Medium'}
                     className="peer sr-only"
                   />
-                  <span className="block rounded-lg border border-slate-200 py-2 text-center text-sm font-medium text-slate-600 transition-colors peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-500 peer-focus-visible:ring-offset-2">
+                  <span className="block rounded-lg border border-slate-200 py-2 text-center text-sm font-medium text-slate-600 transition-colors peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 peer-focus-visible:ring-offset-2">
                     {priority}
                   </span>
                 </label>

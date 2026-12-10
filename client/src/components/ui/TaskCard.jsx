@@ -31,7 +31,7 @@ export default function TaskCard({ task, onStatusChange }) {
             checked={done}
             className="peer sr-only"
           />
-          <span className="w-5 h-5 border border-gray-300 rounded-full flex items-center justify-center peer-checked:bg-green-600 peer-checked:border-green-600 transition-colors duration-200 [&>svg]:hidden peer-checked:[&>svg]:block peer-focus-visible:ring-2 peer-focus-visible:ring-green-500 peer-focus-visible:ring-offset-2">
+          <span className="w-5 h-5 border border-gray-300 rounded-full flex items-center justify-center peer-checked:bg-indigo-600 peer-checked:border-indigo-600 transition-colors duration-200 [&>svg]:hidden peer-checked:[&>svg]:block peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 peer-focus-visible:ring-offset-2">
             <svg
               className="w-3 h-3 text-white"
               fill="none"

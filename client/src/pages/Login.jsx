@@ -50,7 +50,7 @@ export default function Login() {
   return (
     <>
       {registered && (
-        <div role="status" className="mb-6 flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3.5 py-3 text-sm text-green-800">
+        <div role="status" className="mb-6 flex items-start gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-3 text-sm text-indigo-800">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <p>Account created successfully. Please log in.</p>
         </div>
@@ -60,7 +60,7 @@ export default function Login() {
         <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
           {/* Logo */}
           <div className="flex justify-center mb-6">
-            <div className="w-12 h-12 rounded-xl bg-green-600 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6 text-white" strokeWidth={2.5} />
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function Login() {
               <span className="text-sm font-medium text-slate-500">
                 TaskFlow
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
                 Workspace
               </span>
             </div>
@@ -100,7 +100,7 @@ export default function Login() {
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
               {errors.email && (
                 <p className="text-red-700 text-[0.8rem]">
@@ -127,7 +127,7 @@ export default function Login() {
                   type="password"
                   autoComplete="current-password"
                   placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
                 <button
                   type="button"
@@ -153,7 +153,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`w-full py-2.5 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors cursor-pointer active:bg-green-500`}>
+              className={`w-full py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors cursor-pointer active:bg-indigo-500`}>
               {isSubmitting ? "Logging in..." : "Login"}
             </button>
           </form>
@@ -161,7 +161,7 @@ export default function Login() {
           {/* Footer link */}
           <p className="text-center text-sm text-slate-500 mt-6">
             Don't have an account?{" "}
-            <Link to="/register" className="font-medium text-green-600 hover:text-green-700">
+            <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-700">
               Sign up for free
             </Link>
           </p>

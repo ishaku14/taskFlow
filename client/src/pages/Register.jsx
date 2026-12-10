@@ -51,7 +51,7 @@ export default function Register() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
         {/* Logo */}
         <div className="flex justify-center mb-6">
-          <div className="w-12 h-12 rounded-xl bg-green-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center">
             <CheckCircle2 className="w-6 h-6 text-white" strokeWidth={2.5} />
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function Register() {
               id="fullName" 
               type="text" 
               placeholder="Jane Doe" 
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
               {errors.name && <p className="text-red-700 text-[0.8rem]">{errors.name.message}</p>}
           </div>
 
@@ -94,7 +94,7 @@ export default function Register() {
               id="email" 
               autoComplete="email"
               type="email" placeholder="jane@example.com" 
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
             />
             {errors.email && <p className="text-red-700 text-[0.8rem]">{errors.email.message}</p>}
           </div>
@@ -134,7 +134,7 @@ export default function Register() {
                 type="password" 
                 autoComplete="new-password"
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" />
+                className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
             </div>
             {errors.confirmPassword && <p className="text-red-700 text-[0.8rem]">{errors.confirmPassword.message}</p>}
           </div>
@@ -145,7 +145,7 @@ export default function Register() {
           )}
 
           {/* Submit */}
-          <button type="submit" disabled={isSubmitting} className="w-full py-2.5 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors cursor-pointer">
+          <button type="submit" disabled={isSubmitting} className="w-full py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors cursor-pointer">
             {isSubmitting ? "Creating account..." : "Create account"}
           </button>
         </form>
@@ -153,7 +153,7 @@ export default function Register() {
         {/* Footer link */}
         <p className="text-center text-sm text-slate-500 mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-green-600 hover:text-green-700">
+          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-700">
             Log in
           </Link>
         </p>
