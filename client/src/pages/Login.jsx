@@ -129,13 +129,13 @@ export default function Login() {
                   placeholder="••••••••"
                   className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
-                <button
+                {/* <button
                   type="button"
                   aria-label="show password"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
                   <Eye className="w-4 h-4" />
-                </button>
+                </button> */}
               </div>
               {errors.password && (
                 <p className="text-red-700 text-[0.8rem]">

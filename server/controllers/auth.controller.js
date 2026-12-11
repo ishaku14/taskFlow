@@ -22,7 +22,7 @@ exports.login = async (req, res) => {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 1000,
       secure: isProd ? "none" : "lax",
-      sameSite: "lax"
+      sameSite: isProd ? "none" : "lax",
     });
     res.status(200).json({
       message: "Login successfull",
