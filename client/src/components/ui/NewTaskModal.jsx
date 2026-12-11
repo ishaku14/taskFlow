@@ -19,7 +19,6 @@ export default function NewTaskModal({ onClose, setTasks }) {
 
   const onSubmit = async(data) => {
     // Send to server
-    console.log(data)
     try {
       const newTask = await api.post("task", data);
       setTasks(current => [newTask.data, ...current]);
