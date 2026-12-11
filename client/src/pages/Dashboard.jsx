@@ -50,7 +50,6 @@ function Dashboard() {
       try {
         const res = await api.get("/task");
         setTasks(res.data);
-        console.log(res.data[0]);
       } catch (err) {
         console.error("Failed to fetch tasks:", err);
       }
